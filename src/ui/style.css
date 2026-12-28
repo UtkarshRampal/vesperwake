@@ -1,0 +1,68 @@
+@import '@fontsource/cinzel/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+:root{color:#f7f0db;font:16px Manrope,sans-serif;--gold:#ebcb88;--title:Cinzel,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{overflow:hidden;user-select:none}
+main,canvas,.title,.veil,#hud,.scene{position:absolute;inset:0}
+main{pointer-events:none}
+.title,.veil,.scene,button,input,select{pointer-events:auto}
+.title{background:linear-gradient(90deg,#030a1085,transparent 70%),url(/title.webp) center/cover;overflow:hidden}
+.brand{position:absolute;top:48%;left:27%;width:51%;transform:translate(-50%,-50%);text-align:center;filter:drop-shadow(0 3px 12px #0009)}
+.sigil{color:var(--gold);width:clamp(62px,7.7vw,145px)}
+h1,h2,h3,button,.subtitle,#chapter,#boss,.sub,.speaker{font-family:var(--title);font-weight:500}
+h1{margin:.12em 0 .038em;line-height:1.17;font-size:5.45vw;text-transform:uppercase;letter-spacing:.045em;background:linear-gradient(#fffef0 22%,#ebd9b7 55%,#c2a06a);color:transparent;background-clip:text}
+.subtitle,.sub{display:flex;align-items:center;justify-content:center;color:var(--gold);text-transform:uppercase;letter-spacing:.32em;font-size:clamp(11px,1.23vw,30px)}
+.subtitle i{display:inline-block;margin:0 1vw;width:5vw;height:1px;background:linear-gradient(90deg,transparent,#e3c184)}
+.subtitle i:last-child{transform:rotate(180deg)}
+nav{display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.7vh,12px);margin-top:7vh}
+button{background:none;border:0;cursor:pointer;color:#efe8d9;font-size:clamp(15px,1.31vw,24px);padding:.48em 1.4em;letter-spacing:.13em;text-transform:uppercase;transition:.22s;text-shadow:0 1px 5px #000}
+nav button{min-width:21vw;position:relative;border-block:1px solid transparent}
+nav button:is(:hover,:focus-visible),nav:not(:has(button:is(:hover,:focus-visible))) button:first-child{color:#ffe5af;background:linear-gradient(90deg,transparent,#c19b5d36,transparent);border-image:linear-gradient(90deg,transparent,#d6b677,transparent) 1;outline:0}
+nav button:is(:hover,:focus-visible):before,nav:not(:has(button:is(:hover,:focus-visible))) button:first-child:before{content:'◆';position:absolute;left:6%;top:50%;transform:translateY(-50%);font-size:.58em;color:#ffe1a2}
+button:hover,button:focus-visible{color:#ffdc91;text-shadow:0 0 13px #f09543aa}
+footer{position:absolute;bottom:3vh;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between}
+footer span,.vitals small,#hint,#perf{font:11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f4ead2af}
+footer button{padding:.4em}
+.embers i{position:absolute;bottom:-3vh;width:2px;height:2px;box-shadow:0 0 5px #ff6d00;background:#ffc979;animation:drift linear infinite}
+@keyframes drift{0%{opacity:0}25%{opacity:.86}100%{transform:translate(9vw,-52vh);opacity:0}}
+.veil{background:radial-gradient(#09191bcb,#030708f5);backdrop-filter:blur(8px);display:grid;place-items:center;text-align:center}
+section{max-height:94vh;width:min(92vw,640px);overflow:auto;padding:3vh 3vw;scrollbar-color:#9b7c50 transparent;scrollbar-width:thin}
+section button{display:block;margin:.2em auto}
+section nav{margin-top:1.5vh}
+.sub{font-size:12px}
+h2{margin:.32em 0 .5em;letter-spacing:.065em;font-size:clamp(26px,3.1vw,54px);line-height:1.16}
+h3{font-size:19px;color:var(--gold);margin-bottom:.3em}
+p{color:#e3dfd5;line-height:1.65;font-size:15px}
+.back{margin-top:1em;font-size:14px;color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;border-bottom:1px solid #efd7a824;font-size:14px}
+.row button,.row select{margin:0;font:14px Manrope,sans-serif;color:var(--gold);padding:.35em .6em;letter-spacing:.07em;text-transform:none}
+.row select{background:#0d1a1d;border:1px solid #d1b37966}
+input{accent-color:#ddbc76;cursor:pointer}
+.map{width:95%;height:46vh}
+canvas{display:block;touch-action:none}
+#hud{background:radial-gradient(ellipse at center,transparent 48%,#0307136b);text-shadow:0 2px 4px #000,0 0 9px #000}
+.vitals,.goal{position:absolute;top:4.5%;display:flex;align-items:center}
+.vitals{left:3%;gap:8px}
+.vitals .sigil{width:clamp(50px,5vw,90px);filter:drop-shadow(0 2px 5px #000)}
+.bar{height:10px;width:100%;background:#110f12cd;box-shadow:0 0 5px #000a;border:1px solid #ecd2969e;transform:skewX(-17deg);padding:1px}
+.bar b{display:block;background:linear-gradient(#da725c,#a32125);height:100%;transition:width .15s}
+.vitals .bar{width:clamp(145px,17vw,390px)}
+.vitals .energy{height:7px;margin:5px 0 2px;width:84%}
+.energy b{background:#77c7b1}
+.vitals small{font-size:10px;color:white}
+.goal{right:3.6%;display:block;text-align:right;font-size:14px}
+#chapter{color:#ffdb95;letter-spacing:.1em;font-size:clamp(15px,1.37vw,25px);margin-bottom:4px}
+#boss,#note,#prompt,#hint{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#boss{top:5%;letter-spacing:.12em;font-size:18px}
+#boss .bar{margin-top:6px}
+#note{top:21%;font-size:17px;color:#ffe2ab}
+#prompt{bottom:16%;padding:10px 28px;background:linear-gradient(90deg,transparent,#060b10db 18% 82%,transparent)}
+#prompt:empty{display:none}
+#hint{bottom:3.9%;color:#fff8e5;white-space:pre;letter-spacing:.1em}
+#perf{left:2%;bottom:2%;position:absolute;color:white}
+.scene{cursor:pointer;border-block:10vh solid #030405;background:linear-gradient(transparent 56%,#020305e8);display:flex;justify-content:center;align-items:end}
+.lines{text-align:center;max-width:min(76%,810px);padding-bottom:3vh;font-size:clamp(17px,1.55vw,28px);text-shadow:0 2px 6px black;line-height:1.52}
+.speaker{color:#ffda8e;letter-spacing:.21em;font-size:.87em;text-transform:uppercase}
+.scene button{position:absolute;bottom:-7.5vh;right:3%;font:13px Manrope;letter-spacing:.13em}
+@media(max-height:560px){.brand{top:50%}.brand .sigil{width:45px}nav{margin-top:3vh}nav button{font-size:13px}h1{font-size:4.7vw}section{max-height:95vh}#boss{top:21%}#note{top:33%}#hint{font-size:9px}}
+@media(max-aspect-ratio:1/1){.brand{left:50%;width:95%}.title{background-position:70% center;box-shadow:inset 0 0 0 100vh #0007}h1{font-size:10vw}.subtitle{font-size:2.6vw}nav button{min-width:230px}.goal{top:16%}#hint{font-size:9px;white-space:normal;width:85%}}
