@@ -1,0 +1,11 @@
+# Frame pipeline
+
+The title uses a single separately illustrated background. Selecting a game starts parallel HDR, surface and mask loads. The 3D camera then renders the entire adventure. A 2K equirectangular HDR texture supplies environment reflections. The sky shader remaps the dome and adds a moon. A cool hemisphere and warm directional light establish form. Four point lights track the nearest fires. The sunlight shadow volume follows the road in discrete steps. Contact decals soften the feet.
+
+PBR surfaces combine base colour, OpenGL normals, packed occlusion and roughness, and scalar metalness. The deck samples displacement. WebP keeps transfer sizes down, while runtime textures are ordinary mipmapped GPU textures. Thin fire billboards use animated noise, emissive colour and a fading smoke plume. A pooled point buffer supplies sparks. Rain uses moving line pairs. The water shader displaces a grid and approximates grazing reflections with Fresnel colour and a light highlight. It has no reflected geometry.
+
+Articulated armour parts share one weighted mesh per actor. The skeleton deforms soft joints while plate regions are rigidly weighted. Pose blends are time based. The mantle is a tessellated surface attached at the back with wind and speed deformation. There is no cloth collision solver. A shader mask and procedural geometry keep the environment independent of model downloads.
+
+The direct path uses antialiasing, ACES, sRGB output, depth fog and a HUD vignette. High adds a multisampled HDR composer, bloom pyramid and output pass. Low removes directional shadows and rain. Medium uses 1536² PCF soft shadows at 83% linear resolution. High uses 2048² and full scale. A separate scale slider can override these. Actor updates thin out beyond 24 m, and actor meshes disappear beyond 49 m. Static geometry shares instanced batches. Three culls visible bounds, though an entire batch can remain visible.
+
+Considered [screen-space light shafts](https://www.oreilly.com/library/view/gpu-gems-3/9780321545428/ch13.html). Direct glare sprites keep costs predictable on the target GPU. No simulated volumetric scattering, SSAO, depth of field, hierarchical occlusion queries, mesh simplification chain, compressed GPU blocks or SSR are claimed.

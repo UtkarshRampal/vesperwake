@@ -1,0 +1,9 @@
+# Contact and motion
+
+A metre is one world unit. At 60 Hz each frame samples intent, resolves the hero and enemy state machines, sweeps kinematic capsules, queues gate transforms, steps Rapier and reads actual positions. The display accumulator caps stalls at 90 ms. This trades elapsed time for robustness under severe throttling. The controller accelerates and damps horizontal velocity, retains air momentum and integrates a 7 m/s jump with 19 m/s² gravity. The strong gravity shortens airtime. Snap is 22 cm, step allowance 24 cm, clearance 15 mm. The causeway collider is level. Its visual cobble relief is below step height.
+
+Capsules stand 1.8 m tall before boss scaling. A controller pushes simulated props using its assigned mass. Knockback feeds a decaying velocity into the next sweeps. The positional kinematic gates are solid and lift at 3 m/s. Each 16 kg cask fractures on a qualifying strike into seven temporary bodies with impulses and spin. The debris is a reduced collision approximation and does not conserve the original mass. Maud throws 4 kg spheres on a ballistic arc. Continuous detection and manifold contact determine impact.
+
+Melee checks distance, forward arc, attack state and clear sight against actor centres on the damage tick. The second phase uses a radial height test for the shockwave. These are forgiving gameplay volumes, not individual plate contacts. Guard within 200 ms for a counter. An early roll avoids the strike. The camera uses a swept 18 cm ball. [Rapier shape casts](https://rapier.rs/docs/user_guides/javascript/scene_queries_shape_casting/) give advance clearance.
+
+Scenery outside the deck is visual. Major posts, gates, road edges, Pell and bell plinths have proxies. Thin fittings, flames and scattered gravel have none. No ragdoll, swimming or cliff traversal. Tests are in tests/simulation.test.mjs and tests/game.test.mjs.
