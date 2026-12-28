@@ -7,7 +7,8 @@ const browser = await chromium.launch({
   channel,
   args: ["--force-high-performance-gpu"],
 });
-const dir = ".work/" + channel;
+const preset = process.argv[4] || "medium";
+const dir = ".work/" + channel + "-" + preset;
 mkdirSync(dir, { recursive: true });
 try {
   const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -46,6 +47,14 @@ try {
   await shot("title");
   await click("settings");
   await p.locator("[data-opt=stats]").check();
+  if (preset === "native") {
+    await p.locator("[data-opt=scale]").focus();
+    await key("End");
+  }
+  if (preset === "high" || preset === "low")
+    await p
+      .locator("[data-opt=quality]")
+      .selectOption(preset === "high" ? "2" : "0");
   await click("back");
   await click("new");
   await p.waitForSelector(".scene");
@@ -55,31 +64,32 @@ try {
   await p.waitForSelector("#hud");
   await p.waitForTimeout(1800);
   await shot("road");
-  const result = await p.evaluate(async () => {
-    const frame = () => new Promise((r) => requestAnimationFrame(r)),
-      a = [];
-    const start = await frame();
-    let prev = start;
-    while (prev - start < 6000) {
-      let t = await frame();
-      a.push(t - prev);
-      prev = t;
-    }
-    a.sort((x, y) => x - y);
-    return {
-      frames: a.length,
-      ms: prev - start,
-      fps: (a.length * 1000) / (prev - start),
-      median: a[a.length >> 1],
-      p95: a[Math.floor(a.length * 0.95)],
-      stats: document.querySelector("#perf").textContent,
-      resolution: [
-        document.querySelector("canvas").width,
-        document.querySelector("canvas").height,
-      ],
-    };
-  });
-  console.log("MEASURE", result);
+  const measure = (duration) =>
+    p.evaluate(async (duration) => {
+      const frame = () => new Promise((r) => requestAnimationFrame(r)),
+        a = [];
+      const start = await frame();
+      let prev = start;
+      while (prev - start < duration) {
+        let t = await frame();
+        a.push(t - prev);
+        prev = t;
+      }
+      a.sort((x, y) => x - y);
+      return {
+        frames: a.length,
+        ms: prev - start,
+        fps: (a.length * 1000) / (prev - start),
+        median: a[a.length >> 1],
+        p95: a[Math.floor(a.length * 0.95)],
+        stats: document.querySelector("#perf").textContent,
+        resolution: [
+          document.querySelector("canvas").width,
+          document.querySelector("canvas").height,
+        ],
+      };
+    }, duration);
+  console.log("MEASURE", await measure(6000));
   await key("Tab");
   await p.waitForSelector("h2");
   await click("map");
@@ -90,10 +100,12 @@ try {
   await p.keyboard.up("w");
   await p.waitForTimeout(700);
   await shot("combat");
+  assert.match(await p.locator("#boss").innerText(), /harbour watch/i);
   await p.keyboard.down("j");
-  await p.waitForTimeout(4300);
+  console.log("COMBAT", await measure(4300));
   await p.keyboard.up("j");
   await shot("after");
+  assert.equal(await p.locator("#boss").isVisible(), false);
   await key("Escape");
   await click("controls");
   await click("bind:jump");

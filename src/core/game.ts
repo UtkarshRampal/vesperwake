@@ -132,7 +132,10 @@ export class Game {
     this.cue("save");
   }
   hurt(a: Fighter, b: Fighter, damage: number) {
+    const phase = b.phase;
     const result = defend(b, damage);
+    if (b.boss && b.hp && b.phase !== phase)
+      this.cue("bell", b.p, "The second toll  ·  Jump the shockwave");
     if (result === "miss") return;
     const away = b.p.clone().sub(a.p).setY(0).normalize();
     if (result === "parry") {
@@ -187,7 +190,8 @@ export class Game {
       this.cue("throw", a.p);
       return;
     }
-    this.cue("slash", a.p);
+    const shock = a.boss && heavy && a.phase === 2;
+    this.cue(shock ? "crack" : "slash", a.p);
     const reach = hero
       ? heavy
         ? 2.85
@@ -201,7 +205,9 @@ export class Game {
       const v = p.clone().sub(a.p);
       return (
         v.length() < reach &&
-        v.normalize().dot(dir) > (heavy ? -0.08 : 0.19) &&
+        (shock
+          ? v.y < 0.53
+          : v.normalize().dot(dir) > (heavy ? -0.08 : 0.19)) &&
         this.sim.visible(a.p, p)
       );
     };

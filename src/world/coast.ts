@@ -241,7 +241,7 @@ export function coast(view: View, m: Materials, fx: Effects) {
     }
     for (let i = 0; i < 85; i++) {
       const z = 32 - rnd() * 176,
-        x = (20 + rnd() * 74) * side,
+        x = (30 + rnd() * 64) * side,
         a = 4 + rnd() * 17,
         h = rnd() ** 2 * 19 + 4;
       put(
@@ -259,7 +259,7 @@ export function coast(view: View, m: Materials, fx: Effects) {
       if (i % 11 === 0) tower(x, z, 1.5 + rnd() * 3, h * 0.42 - 4);
     }
     for (let i = 0; i < 25; i++) {
-      const x = side * (10 + rnd() * 8),
+      const x = side * (13.5 + rnd() * 6),
         z = 3 - rnd() * 99;
       const h = 1 + rnd() * 8;
       put(rubble, m.rock, x, -2, z, 5 + rnd() * 4, h * 1.7, 9, 0.1, rnd());

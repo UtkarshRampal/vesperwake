@@ -107,3 +107,37 @@ test("walk, solve and fight through both gates without state edits", () => {
   assert.equal(log.filter((s) => s === "scene").length, 4);
   g.sim.world.free();
 });
+
+test("the second toll passes under an airborne capsule and hits on landing", () => {
+  const g = new Game({ ...fresh(), stage: 3 }, () => {});
+  const maud = g.foes[3];
+  maud.hp = 75;
+  maud.yaw = 0;
+  g.hero.p.copy(maud.p).add(V(0, 1, 1.5));
+  function swing() {
+    maud.act("heavy", 1);
+    maud.time = 0.47;
+    g.strike(maud);
+  }
+  swing();
+  assert.equal(g.hero.hp, 110);
+  g.hero.p.y -= 1;
+  swing();
+  assert.equal(g.hero.hp, 81);
+  g.sim.world.free();
+});
+test("breaking a cask instantiates moving debris then recycles it", () => {
+  const g = new Game(fresh(), () => {});
+  const cask = Array.from(g.props)[0];
+  const p = cask.body.translation();
+  g.hero.p.set(p.x, 0, p.z + 1);
+  g.hero.act("heavy", 1);
+  g.hero.time = 0.47;
+  g.strike(g.hero);
+  const pieces = Array.from(g.props).filter((o) => o.kind === "wood");
+  assert.equal(pieces.length, 7);
+  assert(pieces.every((o) => o.body.linvel().y > 0));
+  for (let i = 0; i < 260; i++) g.step();
+  assert.equal(g.props.size, 5);
+  g.sim.world.free();
+});

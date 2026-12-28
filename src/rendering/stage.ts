@@ -25,6 +25,15 @@ export class Stage {
   lastSpeaker = "";
   cut = 0;
   flashes: T.Sprite[] = [];
+  pulse = new T.Mesh(
+    new T.RingGeometry(0.969, 1, 80),
+    new T.MeshBasicMaterial({
+      color: 0xff9550,
+      transparent: true,
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
   constructor(m: Materials) {
     this.mats = m;
     const v = (this.view = new View(m)),
@@ -32,6 +41,8 @@ export class Stage {
       fx = (this.fx = new Effects(scene));
     this.doors = coast(v, m, fx);
     this.flames = plumes(scene, fx.fire);
+    this.pulse.rotation.x = -PI / 2;
+    scene.add(this.pulse);
     this.cast = (
       ["iven", "watch", "watch", "knocker", "maud", "pell"] as const
     ).map((role) => rig(m, role));
@@ -140,7 +151,15 @@ export class Stage {
       model.quaternion.copy(obj.body.rotation());
     }
     const fighters = [g.hero, ...g.foes];
+    this.pulse.visible = false;
     fighters.forEach((a, i) => {
+      if (a.boss && a.phase === 2 && a.state === "heavy" && a.u < 0.62) {
+        this.pulse.visible = true;
+        this.pulse.position.copy(a.p).add(V(0, 0.09));
+        this.pulse.scale.setScalar(3.32 * Math.min(1, a.u / 0.46));
+        this.pulse.material.opacity =
+          a.u < 0.46 ? 0.76 : Math.max(0, (0.62 - a.u) * 6);
+      }
       const o = this.cast[i],
         flash = this.flashes[i];
       flash.visible =
