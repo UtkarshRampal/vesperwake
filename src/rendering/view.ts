@@ -83,9 +83,16 @@ export class View {
   quality = 1;
   scale = 0.83;
   composer?: ReturnType<typeof highEffects>;
+  profile = false;
+  gpuTime = "";
+  private timer = this.renderer
+    .getContext()
+    .getExtension("EXT_disjoint_timer_query_webgl2");
+  private pending: WebGLQuery | null = null;
   constructor(m: Materials) {
     const { scene, sun, renderer: r } = this;
     document.body.prepend(r.domElement);
+    r.info.autoReset = false;
     r.shadowMap.type = T.PCFSoftShadowMap;
     r.shadowMap.enabled = true;
     r.toneMapping = T.ACESFilmicToneMapping;
@@ -159,7 +166,29 @@ export class View {
     const target = V(0, 0, Math.round(p.z / 3) * 3 - 4);
     this.sun.target.position.copy(target);
     this.sun.position.copy(target).add(V(24, 32, -32));
+    this.renderer.info.reset();
+    const gl = this.renderer.getContext() as WebGL2RenderingContext;
+    const ext = this.timer;
+    if (
+      ext &&
+      this.pending &&
+      gl.getQueryParameter(this.pending, gl.QUERY_RESULT_AVAILABLE)
+    ) {
+      if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) {
+        const ms = gl.getQueryParameter(this.pending, gl.QUERY_RESULT) / 1e6;
+        this.gpuTime = "  ·  GPU " + ms.toFixed(1) + " ms";
+      }
+      gl.deleteQuery(this.pending);
+      this.pending = null;
+    }
+    const sample =
+      this.profile && ext && !this.pending ? gl.createQuery() : null;
+    if (sample) gl.beginQuery(ext.TIME_ELAPSED_EXT, sample);
     if (this.quality === 2) this.composer!.render();
     else this.renderer.render(this.scene, this.camera);
+    if (sample) {
+      gl.endQuery(ext.TIME_ELAPSED_EXT);
+      this.pending = sample;
+    }
   }
 }

@@ -1,9 +1,7 @@
 import "./ui/style.css";
-import R from "@dimforge/rapier3d-compat";
-import { Game, type Signal } from "./core/game.ts";
-import { Stage } from "./rendering/stage.ts";
-import { materials } from "./rendering/view.ts";
-import { dt } from "./physics/simulation.ts";
+import type { Game, Signal } from "./core/game.ts";
+import type { Stage } from "./rendering/stage.ts";
+let dt: number;
 import { fresh, key, read, endings, type Save } from "./quests/progress.ts";
 import { intro, dialogue, endingText, type Script } from "./story/script.ts";
 import { Mixer } from "./audio/mixer.ts";
@@ -172,6 +170,9 @@ async function begin(s: Save, isNew: boolean) {
     panel("Orra Sound", '<p id="loader">Preparing the coast…</p>', ""),
   );
   try {
+    const { Game, Stage, materials, R, step } =
+      await import("./core/runtime.ts");
+    dt = step;
     if (!stage) {
       const [m] = await Promise.all([
         materials((p) => {
@@ -468,6 +469,7 @@ function frame(ms: number) {
       elapsed -= dt;
     }
   }
+  stage.view.profile = settings.stats;
   stage.update(game, delta, clock, screen === "scene" ? lines[line][0] : "");
   count++;
   if (ms - since > 1000) {
@@ -475,7 +477,8 @@ function frame(ms: number) {
       Math.round((count * 1000) / (ms - since)) +
       " FPS  ·  " +
       stage.view.renderer.info.render.calls +
-      " draws";
+      " draws" +
+      stage.view.gpuTime;
     since = ms;
     count = 0;
   }
