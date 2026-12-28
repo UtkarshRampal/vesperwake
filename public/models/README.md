@@ -1,0 +1,1 @@
+Character meshes, skeletons and environment instances are authored in TypeScript in src/characters and src/world. Their geometry is built in memory. This directory is reserved for imported models with documented provenance.

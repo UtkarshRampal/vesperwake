@@ -7,13 +7,7 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "lib": [
-      "DOM",
-      "es2022",
-      "DOM.Iterable"
-    ]
+    "lib": ["DOM", "es2022", "DOM.Iterable"]
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }
