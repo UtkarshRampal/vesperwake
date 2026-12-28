@@ -1,0 +1,9 @@
+# Vesperwake — The Drowned Choir
+
+A short, single-player third-person action adventure for a desktop browser. One continuous coastal causeway links a muster yard, two signal shrines, a gate court and a ruined bell sanctuary. Dusk, wet moss, scarlet cloth and beaten gold provide the palette. Light and sound mark what can be used. A pale vertical landmark remains visible from the road.
+
+The player reads a signal, moves in to strike, and chooses whether to spend the last stamina on a combo, a roll or a guard. The first watchman affords practice. Each boss tests a different response to danger. Allow a brief perfect guard, a costly sustained guard, movement out of reach and an invulnerable interval during evasion. Refill supplies at milestones. Restart from the last durable milestone. No grinding and no purchasable advantage.
+
+Give a location and a verb on the HUD. Map, controls, inventory and journal suspend the simulation. A dialogue advances at reading speed. Use dedicated camera angles and letterboxing in conversations. Make progress possible with keyboard alone. Cut activity and sound on focus loss. Keep the game small enough to start from a static host and expose graphics controls for 4 GB boards.
+
+The [Ragnarök combat guide](https://www.playstation.com/en-us/games/god-of-war-ragnarok/god-of-war-combat-refresher-course/) informed the focus on anticipation and counter timing. [Rockstar's presentation discussion](https://www.rockstargames.com/newswire/article/172872k8a375k8/gtav-and-gta-online-coming-march-15-for-playstation-5-and-xbox-series) informed the use of material response, layered sound and distant environmental activity. Neither game's assets or identities enter the project. The production scope is an independent short game with crafted systems and a finite route.

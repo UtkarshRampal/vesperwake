@@ -1,0 +1,7 @@
+# Technical design
+
+[Three.js](https://github.com/mrdoob/three.js) and [WebGL2](https://threejs.org/docs/pages/WebGLRenderer) expose the geometry, skinned meshes, lighting and shaders needed for a small bespoke renderer. [Babylon](https://doc.babylonjs.com/setup/support/webGPU/) offers integrated tooling and WebGPU, [PlayCanvas](https://github.com/playcanvas/engine) an entity framework and editor. For a hand-authored map neither additional workflow pays back its integration cost. A second WebGPU shader path would complicate testing on hybrid adapters. WebGL2 is required.
+
+[Rapier](https://github.com/dimforge/rapier.js) compat includes WASM, character sweeps and dynamic bodies. It costs download bytes but avoids external WASM paths. TypeScript checks interaction contracts. [Vite](https://github.com/vitejs/vite) emits relative URLs under a repository subpath. A fixed 60 Hz world drives a presentation loop with independent render scale. Use procedural poses on a weighted rig to tie attack timing to hit windows and keep a single source of character dimensions. Compared [Quaternius clips](https://quaternius.com/packs/universalanimationlibrary.html) and Three GLTFLoader. Bespoke proportions and equipment favour a custom rig over retargeting and extra downloads.
+
+The app owns one scene for its lifetime. A session owns disposable physics and transient game state. Keep content tables separate from progression and rendering. Version storage and derive world gates from progress. CI uses a lockfile, clean installation, tests and a static Pages artifact.
