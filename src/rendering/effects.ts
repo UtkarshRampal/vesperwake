@@ -38,7 +38,7 @@ export class Effects {
     float f=pow(1.-max(dot(normal,d),0.),4.);
     vec3 col=mix(vec3(.008,.055,.069),vec3(.25,.4,.49),f);
     col+=vec3(2.,1.55,.9)*pow(max(0.,dot(reflect(-d,normal),normalize(vec3(.38,.32,-1.)))),110.);
-    gl_FragColor=vec4(mix(col,vec3(.24,.34,.42),smoothstep(20.,115.,distance(w,cameraPosition))),1.);
+    gl_FragColor=vec4(mix(col,vec3(.11,.19,.26),smoothstep(20.,115.,distance(w,cameraPosition))),1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }`
@@ -74,7 +74,7 @@ export class Effects {
     const f=Math.sin(23*t+o.position.z)+Math.sin(17*t+o.position.x)
     o.scale.set(1.6+.18*f,2.55+.38*f,1)
     if(i<4){
-     const l=this.lights[i];l.position.copy(o.position);l.intensity=15+2*f
+     const l=this.lights[i];l.position.copy(o.position);l.intensity=19+2*f
      if(Math.random()<dt*16)this.burst(o.position,1,2)
     }
   })

@@ -23,7 +23,7 @@ export async function materials(progress:(p:number)=>void){
  const pine=new T.MeshStandardMaterial({map:twig,alphaMap:mask,color:0x729494,side:T.DoubleSide,alphaTest:.42})
  const gold=new T.MeshStandardMaterial({color:0xe8a654,metalness:.74,roughness:.34,normalMap:steel.normalMap,normalScale:new T.Vector2(.27,.27)})
  const iron=steel.clone();iron.color.setHex(0x606374)
- const red=new T.MeshStandardMaterial({color:0x961120,side:T.DoubleSide,roughness:.91,normalMap:steel.normalMap,normalScale:new T.Vector2(.23,.23)})
+ const red=new T.MeshStandardMaterial({color:0x72121d,side:T.DoubleSide,roughness:.91,normalMap:steel.normalMap,normalScale:new T.Vector2(.23,.23)})
  const light=new T.MeshBasicMaterial({color:0xffdf95,toneMapped:false})
  return {road,rock,stone,steel,pine,gold,iron,red,light,sky}
 }
@@ -31,17 +31,17 @@ export class View{
  scene=new T.Scene()
  camera=new T.PerspectiveCamera(56,1,.045,420)
  renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
- sun=new T.DirectionalLight(0xffdcaa,3.25)
+ sun=new T.DirectionalLight(0xffcc87,1.66)
  sky:T.Mesh
  quality=1;scale=.83
  constructor(m:Materials){
   const {scene,sun,renderer:r}=this
   document.body.prepend(r.domElement)
   r.shadowMap.type=T.PCFSoftShadowMap;r.shadowMap.enabled=true
-  r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.18
-  scene.environment=m.sky;scene.environmentIntensity=.43
-  scene.fog=new T.FogExp2(0x809aab,.021)
-  const hemi=new T.HemisphereLight(0xc8e2ff,0x706071,1.36)
+  r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.91
+  scene.environment=m.sky;scene.environmentIntensity=.32
+  scene.fog=new T.FogExp2(0x547385,.028)
+  const hemi=new T.HemisphereLight(0x94c9ff,0x394459,.94)
   scene.add(hemi,sun,sun.target)
   sun.castShadow=true;sun.shadow.mapSize.setScalar(1536)
   Object.assign(sun.shadow.camera,{top:21,bottom:-21,left:-21,right:21,near:.1,far:100})
@@ -55,11 +55,11 @@ export class View{
     vec3 d=normalize(ray);
     vec2 uv=vec2(atan(d.z,d.x)*.159155+.5,asin(d.y)*.31831+.5);
     vec3 c=texture2D(env,uv).rgb;
-    float a=length(d-normalize(vec3(.38,.32,-1.)));
+    float a=length(d-normalize(vec3(.39,.245,-1.)));
     float m=(1.-smoothstep(.082,.085,a));
-    c=pow(max(c,vec3(.0)),vec3(.84))*vec3(.48,.74,1.15);
-    c+=vec3(1.,.68,.32)*(.038/(a+.04)+m*(1.8+c.r));
-    gl_FragColor=vec4(mix(vec3(.24,.34,.42),c,smoothstep(-.04,.15,d.y)),1.);
+    c=pow(max(c,vec3(.0)),vec3(.84))*vec3(.14,.29,.47);
+    c+=vec3(1.,.68,.32)*(.021/(a+.04)+m*(1.8+c.r));
+    gl_FragColor=vec4(mix(vec3(.11,.19,.26),c,smoothstep(-.04,.15,d.y)),1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
    }`

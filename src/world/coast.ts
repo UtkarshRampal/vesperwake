@@ -22,10 +22,10 @@ export function coast(view:View,m:Materials,fx:Effects){
  road.rotateX(-PI/2)
  const path=new T.Mesh(road,m.road);path.position.z=-42;path.receiveShadow=true;scene.add(path)
  for(let z=-88;z<6;z+=4)block(0,-2.12,z,15.8,4,4)
- const rubble=new T.DodecahedronGeometry(.5,1)
+ const rubble=new T.IcosahedronGeometry(.5,4)
  const pos=rubble.attributes.position
  for(let i=0;i<pos.count;i++){
-  const p=V().fromBufferAttribute(pos,i);p.multiplyScalar(1+.22*Math.sin(17*p.z+5*p.x)*Math.cos(14*p.y))
+  const p=V().fromBufferAttribute(pos,i);p.multiplyScalar(1+.13*Math.sin(17*p.z+5*p.x)*Math.cos(14*p.y))
   pos.setXYZ(i,p.x,p.y,p.z)
  }
  rubble.computeVertexNormals()
@@ -82,8 +82,8 @@ export function coast(view:View,m:Materials,fx:Effects){
    put(rubble,m.rock,side*(6.9+rnd()),.06,5-i*1.5,r,r*.72,r*1.3,rnd(),rnd())
   }
   for(let i=0;i<85;i++){
-   const z=32-rnd()*176,x=(20+rnd()*74)*side,a=4+rnd()*17,h=rnd()**2*40+5
-   put(rubble,m.rock,x,h*.12-5,z,a,h*1.9,a*1.2,rnd()*.48-.24,rnd()*5)
+   const z=32-rnd()*176,x=(20+rnd()*74)*side,a=4+rnd()*17,h=rnd()**2*19+4
+   put(rubble,m.rock,x,h*.12-5,z,a*1.6,h*1.6,a*1.7,rnd()*.48-.24,rnd()*5)
    if(i%11===0)tower(x,z,1.5+rnd()*3,h*.42-4)
   }
   for(let i=0;i<25;i++){
@@ -93,8 +93,8 @@ export function coast(view:View,m:Materials,fx:Effects){
    if(i%3===0)continue
    const a=3+rnd()*8
    put(stick,m.iron,x,a*.5,z,.29,a,.29)
-   for(let k=0;k<40;k++){
-    const f=k/40,theta=k*2.4,rad=(1-f)*a*.125
+   for(let k=0;k<96;k++){
+    const f=k/96,theta=k*2.4,rad=(1-f)*a*.125
     put(twig,m.pine,x+rad*Math.sin(theta),a*(.21+f*.84),z+rad*Math.cos(theta),rad*2+.7,rad*2.38+.7,1,0,theta,-.86)
    }
   }
@@ -154,7 +154,7 @@ export function coast(view:View,m:Materials,fx:Effects){
  for(let i=0;i<1150;i++){
   const z=5-rnd()*94,x=(rnd()<.5?-1:1)*(4.8+2.75*rnd()),a=rnd()**2*.26+.02
   put(rubble,m.rock,x,.016,z,a,a*.48,a*1.4,.2,rnd()*5)
-  if(i%3===0)for(let j=0;j<4;j++)put(spire,m.pine,x,.11,z,.065,.12+rnd()*.47,.07,rnd()-.5,rnd()*4)
+  if(i%3===0)for(let j=0;j<4;j++)put(spire,slate,x,.11,z,.065,.12+rnd()*.47,.07,rnd()-.5,rnd()*4)
  }
  for(const {g,m:mat,matrices} of batches.values()){
   const mesh=new T.InstancedMesh(g,mat,matrices.length)

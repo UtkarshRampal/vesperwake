@@ -46,7 +46,7 @@ export class Pose{
    for(let i=0;i<pos.count;i++){
     const k=Math.floor(i/17)/18,f=(i%17)/8-1,edge=k*k
     const length=r.role==='watch'?.69:1.23
-    pos.setXYZ(i,f*(.205+.215*k)+edge*(.17*Math.sin(3*t+3*f-k*4)-.14),.441-k*length*(1-.33*this.cloak)+edge*(.077*Math.sin(i*34.8)+.051*Math.sin(6*t+f*4)),.148+k*(.24+this.cloak*.94)+.044*Math.cos(f*16+3*k+t*3)+.085*edge*Math.cos(4*t+f*5))
+    pos.setXYZ(i,f*(.205+.215*k)+edge*(.17*Math.sin(3*t+3*f-k*4)-.14),.441-k*length*(1-.33*this.cloak)+edge*(.077*Math.sin(i*34.8)+.051*Math.sin(6*t+f*4)),.211+k*(.2+this.cloak*.94)+.034*Math.cos(f*16+3*k+t*3)+.085*edge*Math.cos(4*t+f*5))
    }
    pos.needsUpdate=true;r.cape.geometry.computeVertexNormals()
  }
